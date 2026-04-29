@@ -1,0 +1,15 @@
+# requirements.txt
+# ติดตั้งทีเดียว: pip install -r requirements.txt
+
+# NLP / AI
+transformers>=4.40.0
+torch>=2.0.0         # CPU version — ถ้าอยากใช้ GPU ดู https://pytorch.org/get-started/locally/
+
+# Data
+yfinance>=0.2.40
+newsapi-python>=0.2.7
+pandas>=2.0.0
+
+# Dashboard
+streamlit>=1.35.0
+plotly>=5.20.0
