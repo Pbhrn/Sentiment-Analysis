@@ -1,0 +1,80 @@
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["28px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+linkUnderline = false
+paddingTop = "0.75rem"
+paddingBottom = "2.5rem"
+
+[theme.light]
+primaryColor = "#0969DA"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8FA"
+codeBackgroundColor = "#F6F8FA"
+textColor = "#0F172A"
+linkColor = "#0969DA"
+borderColor = "#D0D7DE"
+codeTextColor = "#334155"
+greenColor = "#1A7F37"
+redColor = "#CF222E"
+yellowColor = "#BF8700"
+orangeColor = "#BC4C00"
+blueColor = "#0969DA"
+violetColor = "#8250DF"
+grayColor = "#6E7781"
+chartCategoricalColors = ["#0969DA", "#1A7F37", "#CF222E", "#8250DF", "#BF8700", "#0284C7", "#6E7781"]
+dataframeBorderColor = "#D0D7DE"
+dataframeHeaderBackgroundColor = "#F6F8FA"
+dataframeHeaderTextColor = "#0F172A"
+
+[theme.dark]
+primaryColor = "#2F81F7"
+backgroundColor = "#0D1117"
+secondaryBackgroundColor = "#161B22"
+codeBackgroundColor = "#161B22"
+textColor = "#E6EDF3"
+linkColor = "#58A6FF"
+borderColor = "#30363D"
+codeTextColor = "#C9D1D9"
+greenColor = "#3FB950"
+redColor = "#F85149"
+yellowColor = "#D29922"
+orangeColor = "#DB6D28"
+blueColor = "#58A6FF"
+violetColor = "#A371F7"
+grayColor = "#8B949E"
+chartCategoricalColors = ["#58A6FF", "#3FB950", "#F85149", "#A371F7", "#D29922", "#38BDF8", "#8B949E"]
+dataframeBorderColor = "#30363D"
+dataframeHeaderBackgroundColor = "#161B22"
+dataframeHeaderTextColor = "#E6EDF3"
+
+[theme.sidebar]
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+
+[theme.light.sidebar]
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+codeBackgroundColor = "#EAEEF2"
+textColor = "#0F172A"
+borderColor = "#D0D7DE"
+primaryColor = "#0969DA"
+linkColor = "#0969DA"
+
+[theme.dark.sidebar]
+backgroundColor = "#161B22"
+secondaryBackgroundColor = "#0D1117"
+codeBackgroundColor = "#21262D"
+textColor = "#E6EDF3"
+borderColor = "#30363D"
+primaryColor = "#2F81F7"
+linkColor = "#58A6FF"

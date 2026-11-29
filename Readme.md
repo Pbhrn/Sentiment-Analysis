@@ -5,7 +5,7 @@
 ## โครงสร้างไฟล์
 ```
 stock_sentiment/
-├── app.py               ← Streamlit dashboard (รันตัวนี้)
+├── App.py               ← Streamlit dashboard (รันตัวนี้)
 ├── sentiment_engine.py  ← FinBERT NLP core
 ├── news_fetcher.py      ← ดึงข่าวจาก Yahoo Finance / NewsAPI
 └── requirements.txt
@@ -22,7 +22,7 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # 3. รัน dashboard
-streamlit run app.py
+streamlit run App.py
 ```
 
 เปิด browser ที่ http://localhost:8501

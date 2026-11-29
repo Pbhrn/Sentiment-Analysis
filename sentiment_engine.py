@@ -22,7 +22,7 @@ def load_finbert():
         model=model,
         tokenizer=tokenizer,
         device=device,
-        return_all_scores=True,  # คืนค่า positive/negative/neutral ทั้งหมด
+        top_k=None,  # คืนค่า positive/negative/neutral ทั้งหมด
     )
 
 
@@ -32,7 +32,7 @@ def clean_text(text: str) -> str:
     text = re.sub(r"@\w+", "", text)              # ลบ mention
     text = re.sub(r"#\w+", "", text)              # ลบ hashtag
     text = re.sub(r"\s+", " ", text).strip()      # ลบช่องว่างซ้ำ
-    return text[:512]  # FinBERT รับได้สูงสุด 512 tokens
+    return text
 
 
 def analyze_sentiment(texts: list[str]) -> list[dict]:
@@ -49,13 +49,16 @@ def analyze_sentiment(texts: list[str]) -> list[dict]:
             "compound": float  (-1 ถึง +1 คล้าย VADER)
         }
     """
+    if not texts:
+        return []
+
     nlp = load_finbert()
     cleaned = [clean_text(t) for t in texts]
-    
-    raw_results = nlp(cleaned, batch_size=16)
+
+    raw_results = nlp(cleaned, batch_size=16, truncation=True, max_length=512)
     results = []
-    for text, raw in zip(texts, raw_results):
-        scores = {item["label"]: item["score"] for item in raw}
+    for raw in raw_results:
+        scores = {item["label"].lower(): item["score"] for item in raw}
         
         # คำนวณ compound score (-1 = negative มาก, +1 = positive มาก)
         compound = scores.get("positive", 0) - scores.get("negative", 0)
@@ -99,8 +102,13 @@ def aggregate_scores(sentiment_list: list[dict], weights: list[float] = None) ->
     n = len(sentiment_list)
     if weights is None:
         weights = [1.0] * n
+    elif len(weights) != n:
+        raise ValueError(f"weights length ({len(weights)}) must match sentiment_list length ({n})")
 
     total_w = sum(weights)
+    if total_w <= 0:
+        weights = [1.0] * n
+        total_w = float(n)
     compound_avg = sum(s["compound"] * w for s, w in zip(sentiment_list, weights)) / total_w
 
     bull_ratio = sum(1 for s in sentiment_list if s["label"] == "positive") / n
