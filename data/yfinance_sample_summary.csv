@@ -1,0 +1,4 @@
+﻿ticker,news_count,equal_compound_avg,equal_label,time_decay_compound_avg,time_decay_label,bull_ratio,bear_ratio
+AAPL,10,-0.0145,neutral,-0.0144,neutral,0.4,0.2
+MSFT,10,0.1683,positive,0.1654,positive,0.4,0.1
+NVDA,10,-0.3369,negative,-0.3262,negative,0.0,0.4

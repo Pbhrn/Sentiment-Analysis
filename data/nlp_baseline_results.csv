@@ -1,0 +1,5 @@
+﻿Model,Accuracy,Macro_F1,F1_Negative,F1_Neutral,F1_Positive
+Majority Baseline (neutral),0.5953,0.2488,0.0,0.7463,0.0
+Financial Lexicon Baseline,0.6957,0.5664,0.32,0.7817,0.5974
+TF-IDF + Multinomial NB,0.7023,0.5222,0.2791,0.818,0.4697
+ProsusAI/finbert (Zero-shot),0.8796,0.872,0.8861,0.907,0.8229

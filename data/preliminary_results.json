@@ -1,0 +1,210 @@
+{
+  "dataset": "fpb_50agree",
+  "total_rows": 4846,
+  "train_rows": 4547,
+  "test_rows": 299,
+  "seed": 42,
+  "test_distribution": {
+    "neutral": 178,
+    "positive": 84,
+    "negative": 37
+  },
+  "models": {
+    "Majority Baseline (neutral)": {
+      "accuracy": 0.5953,
+      "macro_f1": 0.2488,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 37
+        },
+        "neutral": {
+          "precision": 0.5953,
+          "recall": 1.0,
+          "f1": 0.7463,
+          "support": 178
+        },
+        "positive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 84
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 37,
+          "positive": 0
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 178,
+          "positive": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 84,
+          "positive": 0
+        }
+      }
+    },
+    "Financial Lexicon Baseline": {
+      "accuracy": 0.6957,
+      "macro_f1": 0.5664,
+      "per_class": {
+        "negative": {
+          "precision": 0.6154,
+          "recall": 0.2162,
+          "f1": 0.32,
+          "support": 37
+        },
+        "neutral": {
+          "precision": 0.713,
+          "recall": 0.8652,
+          "f1": 0.7817,
+          "support": 178
+        },
+        "positive": {
+          "precision": 0.6571,
+          "recall": 0.5476,
+          "f1": 0.5974,
+          "support": 84
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 8,
+          "neutral": 27,
+          "positive": 2
+        },
+        "neutral": {
+          "negative": 2,
+          "neutral": 154,
+          "positive": 22
+        },
+        "positive": {
+          "negative": 3,
+          "neutral": 35,
+          "positive": 46
+        }
+      }
+    },
+    "TF-IDF + Multinomial NB": {
+      "accuracy": 0.7023,
+      "macro_f1": 0.5222,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 0.1622,
+          "f1": 0.2791,
+          "support": 37
+        },
+        "neutral": {
+          "precision": 0.7061,
+          "recall": 0.9719,
+          "f1": 0.818,
+          "support": 178
+        },
+        "positive": {
+          "precision": 0.6458,
+          "recall": 0.369,
+          "f1": 0.4697,
+          "support": 84
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 6,
+          "neutral": 19,
+          "positive": 12
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 173,
+          "positive": 5
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 53,
+          "positive": 31
+        }
+      }
+    },
+    "ProsusAI/finbert (Zero-shot)": {
+      "accuracy": 0.8796,
+      "macro_f1": 0.872,
+      "per_class": {
+        "negative": {
+          "precision": 0.8333,
+          "recall": 0.9459,
+          "f1": 0.8861,
+          "support": 37
+        },
+        "neutral": {
+          "precision": 0.9398,
+          "recall": 0.8764,
+          "f1": 0.907,
+          "support": 178
+        },
+        "positive": {
+          "precision": 0.7912,
+          "recall": 0.8571,
+          "f1": 0.8229,
+          "support": 84
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 35,
+          "neutral": 1,
+          "positive": 1
+        },
+        "neutral": {
+          "negative": 4,
+          "neutral": 156,
+          "positive": 18
+        },
+        "positive": {
+          "negative": 3,
+          "neutral": 9,
+          "positive": 72
+        }
+      }
+    }
+  },
+  "yfinance_sample_summary": [
+    {
+      "ticker": "AAPL",
+      "news_count": 10,
+      "equal_compound_avg": -0.0145,
+      "equal_label": "neutral",
+      "time_decay_compound_avg": -0.0144,
+      "time_decay_label": "neutral",
+      "bull_ratio": 0.4,
+      "bear_ratio": 0.2
+    },
+    {
+      "ticker": "MSFT",
+      "news_count": 10,
+      "equal_compound_avg": 0.1683,
+      "equal_label": "positive",
+      "time_decay_compound_avg": 0.1654,
+      "time_decay_label": "positive",
+      "bull_ratio": 0.4,
+      "bear_ratio": 0.1
+    },
+    {
+      "ticker": "NVDA",
+      "news_count": 10,
+      "equal_compound_avg": -0.3369,
+      "equal_label": "negative",
+      "time_decay_compound_avg": -0.3262,
+      "time_decay_label": "negative",
+      "bull_ratio": 0.0,
+      "bear_ratio": 0.4
+    }
+  ]
+}
